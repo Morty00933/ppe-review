@@ -1,0 +1,5 @@
+[
+  {"frame":"01","actual":{"mask":"lowered","hairnet":"covered"},"predicted":{"mask":"missing","hairnet":"covered"}},
+  {"frame":"02","actual":{"mask":"covered","hairnet":"missing"},"predicted":{"mask":"covered","hairnet":"unclear"}},
+  {"frame":"03","actual":{"mask":"unclear","hairnet":"covered"},"predicted":{"mask":"covered","hairnet":"covered"}}
+]

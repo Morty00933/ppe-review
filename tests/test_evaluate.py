@@ -13,7 +13,8 @@ class EvaluationTest(unittest.TestCase):
         report = evaluate([
             frame("a", "missing", "lowered"), frame("b", "covered", "missing"),
             frame("c", "missing", "unclear"), frame("d", "unclear", "lowered"),
-            frame("e", "no_person", "no_person"),
+            {"frame": "e", "actual": {"mask": "no_person", "hairnet": "no_person"},
+             "predicted": {"mask": "no_person", "hairnet": "no_person"}},
         ])
         self.assertEqual(report["mask"], dict(
             tp=1, fp=1, fn=1, tn=1, skipped=1, uncertain=1,
@@ -27,3 +28,10 @@ class EvaluationTest(unittest.TestCase):
         for bad in [[], [row, row], [frame("b", "missing", "unknown")]]:
             with self.assertRaises(ValueError):
                 evaluate(bad)
+
+
+class InvalidPairs(unittest.TestCase):
+    def test_incomplete_or_contradictory(self):
+        for row in [None, {"frame": "x"}, frame("x", "covered", "no_person")]:
+            with self.assertRaises(ValueError):
+                evaluate([row])

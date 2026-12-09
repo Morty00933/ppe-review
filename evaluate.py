@@ -19,10 +19,18 @@ def evaluate(rows):
     for key in ("mask", "hairnet"):
         tp = fp = fn = tn = skipped = unclear = 0
         for row in rows:
-            frame = row["frame"]
+            if not isinstance(row, dict):
+                raise ValueError("Ожидается объект кадра")
+            frame = row.get("frame")
             if not isinstance(frame, str) or not frame.strip() or (key, frame) in seen:
                 raise ValueError("Укажите уникальный идентификатор кадра")
             seen.add((key, frame))
+            for side in ("actual", "predicted"):
+                labels = row.get(side)
+                if not isinstance(labels, dict) or not {"mask", "hairnet"} <= labels.keys():
+                    raise ValueError(f"В {frame} нужны mask и hairnet для {side}")
+                if (labels["mask"] == "no_person") != (labels["hairnet"] == "no_person"):
+                    raise ValueError(f"Противоречивая разметка {side} в {frame}")
             actual, predicted = row["actual"][key], row["predicted"][key]
             if actual not in FIELDS[key] or predicted not in FIELDS[key]:
                 raise ValueError(f"Недопустимый статус {key} в {frame}")
