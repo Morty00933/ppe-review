@@ -21,6 +21,7 @@ jobs:
       - run: python -m coverage run --source=server -m unittest discover -s tests
       - run: python -m coverage report -m --format=markdown >> "$GITHUB_STEP_SUMMARY"
       - run: for file in site/*.js; do node --check "$file" || exit 1; done
+      - run: node tests/episodes.cjs
       - run: python pages.py
       - uses: actions/upload-pages-artifact@v4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
