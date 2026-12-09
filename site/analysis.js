@@ -2,6 +2,7 @@ let job = null;
 let interval = 3;
 
 async function requestPpe(body, signal) {
+  if (document.body.dataset.static) throw Error('Автораспознавание доступно при локальном запуске.');
   const res = await fetch(body ? "/api/analyze" : "/api/status", {
     signal,
     cache: "no-store",
@@ -29,6 +30,10 @@ async function modelStatus() {
 function analysisPanel() {
   const target = $("#analysis");
   if (!target) return;
+  if (document.body.dataset.static) {
+    target.textContent = "Демо работает в браузере. Для распознавания установите локальную версию с Ollama.";
+    return;
+  }
   const file = files.get(fileId),
     last = data.scans?.[fileId];
   const info = last

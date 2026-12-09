@@ -324,7 +324,7 @@ function liveView() {
     frame(
       active
         ? '<video id="feed" autoplay muted playsinline></video>'
-        : '<img alt="Демонстрационный кадр санпропускника" src="/camera.png">',
+        : '<img alt="Демонстрационный кадр санпропускника" src="./camera.png">',
       active
         ? '<span class="dot"></span>В эфире'
         : connecting
@@ -583,7 +583,7 @@ function reviewView() {
   }
   const source = e.demo
     ? frame(
-        '<img src="/camera.png" alt="Учебный кадр">',
+        '<img src="./camera.png" alt="Учебный кадр">',
         "Иллюстрация · оба учебных события на одном кадре",
       )
     : e.file && files.has(e.file)
@@ -925,7 +925,7 @@ document.onclick = async (ev) => {
       break;
     case "sample":
       try {
-        const response = await fetch("/sample.mp4");
+        const response = await fetch("./sample.mp4");
         if (!response.ok) throw Error();
         addFiles([
           new File([await response.blob()], "Учебный ролик.mp4", {

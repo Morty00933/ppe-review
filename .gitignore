@@ -4,3 +4,7 @@ __pycache__/
 .env*
 *.log
 node_modules/
+
+.coverage*
+_site/
+htmlcov/
