@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Контроль СИЗ</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/monitor.css" />
+    <script defer src="/tools.js"></script>
+
+    <script defer src="/analysis.js"></script>
+    <script defer src="/app.js"></script>
+  </head>
+  <body data-edition="cv">
+    <div id="root">
+      <p class="wrap">Загружаем журнал смены…</p>
+    </div>
+    <dialog></dialog>
+    <input id="picker" hidden multiple type="file" accept="video/*" />
+    <div role="status" id="toast" hidden></div>
+  </body>
+</html>

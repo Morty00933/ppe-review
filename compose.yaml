@@ -1,0 +1,12 @@
+services:
+  review:
+    build: .
+    ports: ["127.0.0.1:8790:8787"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "python","-c","from urllib.request import urlopen; urlopen('http://127.0.0.1:8787/',timeout=2).read()"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
