@@ -34,6 +34,14 @@ function analysisPanel() {
     target.textContent = "Демо работает в браузере. Для распознавания установите локальную версию с Ollama.";
     return;
   }
+  const showProgress = (progress) => {
+    progress.max = job.total || 1;
+    progress.value = job.done;
+    target.querySelector('[role="status"]').textContent =
+      job.name + " · " + job.done + " из " + (job.total || "…") +
+      " кадров · эпизодов " + job.items.length + (job.done ? "" : " · запуск модели…");
+  };
+  if (job && target.querySelector("progress")) return showProgress(target.querySelector("progress"));
   const file = files.get(fileId),
     last = data.scans?.[fileId];
   const info = last
@@ -70,23 +78,11 @@ function analysisPanel() {
         cmd("startPpe", "Проверить СИЗ", "play", "primary")) +
     "</div>" +
     (job
-      ? '<progress max="' +
-        job.total +
-        '" value="' +
-        job.done +
-        '"></progress><p role="status">' +
-        esc(job.name) +
-        " · " +
-        job.done +
-        " из " +
-        (job.total || "…") +
-        " кадров · эпизодов " +
-        job.items.length +
-        (job.done ? "" : " · запуск модели…") +
-        "</p>"
+      ? '<progress aria-label="Обработка кадров"></progress><p role="status"></p>'
       : (file.message ? '<p role="alert">' + esc(file.message) + "</p>" : "") +
         info) +
     "<small>Кадры проверяются локально. Короткие нарушения между кадрами можно пропустить. Решение принимает оператор.</small>";
+  if (job) showProgress(target.querySelector("progress"));
 }
 
 function mediaEvent(video, name, signal, action) {
@@ -220,6 +216,7 @@ async function checkPpe() {
       collect(run, row, at);
       run.done++;
     }
+    signal.throwIfAborted();
     const history = new Set(data.log.map((row) => row[6]));
     const kept = data.marks.filter(
       (e) =>
@@ -264,7 +261,7 @@ async function checkPpe() {
       throw Error("Результат не сохранён.");
     job = null;
     if (
-      page === "archive" ||
+      (page === "archive" && run.id === fileId) ||
       (page === "safety" && !$("#review textarea")?.value)
     )
       render();

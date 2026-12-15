@@ -4,6 +4,10 @@
 
 Review mask and hair covering alerts, seek to a video timestamp and record a manual decision. The hosted demo supports manual review only. The video remains in the browser. Use a sample clip for public demos.
 
+![Operator review of a sample frame](preview.png)
+
+Open the sample clip, mark a moment on the filmstrip, then open the event in the [review queue](https://morty00933.github.io/ppe-review/#safety). Click, tap or use the arrow keys to inspect a region. The operator chooses the crop. The model evaluates the full frame. Record a decision and check the shift log or export it to CSV. Camera previews are opt-in and stop when you leave the grid. The profile lets you switch between section-specific, light and dark themes.
+
 Run `docker compose up --build -d --wait` and open [the local archive](http://127.0.0.1:8790/#archive). Stop with `docker compose down`. For automatic analysis, install Ollama on the Docker Desktop host and download the model listed in [the setup guide](README.md). Local inference samples frames and groups adjacent alerts. It does not identify individuals. A clear sample does not prove compliance throughout a recording.
 
-Run `python -B -m unittest discover -s tests` for response validation. Browser checks use Playwright and Chrome. The recognition check additionally requires a running model.
+Run `python -B -m unittest discover -s tests` for response validation. Browser checks use Playwright and Chrome. `node tests/recognition.cjs` uses a running model by default. Set `PPE_TEST_MOCK=1` to exercise review, seeking and cancellation with simulated responses instead.

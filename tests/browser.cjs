@@ -32,6 +32,59 @@ const { chromium } = require("playwright");
     if (process.env.UPDATE_PREVIEW === "1")
       await p.screenshot({ path: "preview.png", fullPage: true });
     assert.equal(await p.locator("video").count(), 0);
+    await nav("cameras");
+    await p.waitForSelector(".camera");
+    assert.equal(await p.locator(".camera video").count(), 0);
+    await click("preview:0");
+    await p.waitForFunction(() => document.querySelector("#camera0")?.videoWidth);
+    await p.evaluate(() => { window.track = document.querySelector("#camera0").srcObject.getVideoTracks()[0]; });
+    await nav("safety");
+    assert.equal(await p.evaluate(() => window.track.readyState), "ended");
+    await p.waitForSelector("#lens");
+    const detail = () => p.locator("#detailCrop").evaluate(c => c.toDataURL().slice(-3000));
+    const baseCrop = await detail();
+    await p.locator("#cropTarget").press("ArrowRight");
+    assert.notEqual(await detail(), baseCrop);
+    await p.fill("#comment", "Черновик");
+    await click("open:1");
+    assert.equal(await p.inputValue("#comment"), "");
+    await click("open:0");
+    assert.equal(await p.inputValue("#comment"), "Черновик");
+    await nav("archive");
+    const theme = () => p.getAttribute("body", "data-theme");
+    assert.equal(await theme(), "dark");
+    await click("sample");
+    await p.waitForSelector("#scrub");
+    await p.waitForFunction(() => document.querySelector("#recording").readyState >= 2);
+    await p.evaluate(() => {
+      const slider = document.querySelector("#scrub");
+      slider.value = 2;
+      slider.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    await p.waitForFunction(() => document.querySelector("#recording").currentTime === 2);
+    await click("theme");
+    assert.equal(await theme(), "light");
+    assert.equal(await p.locator("#recording").evaluate(v => v.currentTime), 2);
+    await click("mark");
+    await p.click("dialog .primary");
+    await p.click(".marker");
+    await p.fill("#comment", "Проверка отметки");
+    await click("resolve:1");
+    await nav("events");
+    assert.match(await p.textContent("#view"), /Проверка отметки/);
+    await nav("profile");
+    await p.reload();
+    assert.equal(await p.inputValue("#appearance"), "light");
+    await p.selectOption("#appearance", "auto");
+    await nav("archive");
+    assert.equal(await theme(), "dark");
+    await nav("report");
+    assert.equal(await theme(), "light");
+    console.log("Camera preview, lens, drafts, filmstrip, decision and theme OK");
+    await p.evaluate(() => localStorage.removeItem("ppe-review.v1"));
+    await p.goto(url);
+    await p.reload();
+    await p.waitForSelector(".workspace");
     await click("connect");
     await p.waitForFunction(
       () => document.querySelector("#feed")?.videoWidth > 0,
@@ -121,7 +174,7 @@ const { chromium } = require("playwright");
     await p.reload();
     assert.equal(await p.locator(".nav svg").count(), 0);
     await click("quiet:0");
-    for (const width of [1440, 1024, 390]) {
+    for (const width of [1440, 1161, 1024, 801, 540, 390, 320]) {
       await p.setViewportSize({ width, height: 900 });
       for (const k of [
         "live",
