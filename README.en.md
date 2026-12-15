@@ -1,6 +1,6 @@
 # PPE Review
 
-[Русский](README.md) · [Try the video archive](https://morty00933.github.io/ppe-review/#archive)
+[Русский](README.md) · [Try the video archive](https://morty00933.github.io/ppe-review/#archive) · [Watch the 24-second tour](https://morty00933.github.io/Morty00933/ppe-tour.mp4)
 
 Review mask and hair covering alerts, seek to a video timestamp and record a manual decision. The hosted demo supports manual review only. The video remains in the browser. Use a sample clip for public demos.
 
