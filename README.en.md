@@ -6,6 +6,8 @@ Review mask and hair covering alerts, seek to a video timestamp and record a man
 
 ![Operator review of a sample frame](preview.png)
 
+[Compare two prediction sets](https://morty00933.github.io/ppe-review/#compare) on the same annotated frames. Download the eight-frame synthetic fixture to see the JSON format. Import up to 5,000 rows (2 MiB) locally and filter false alarms and missed violations. The dashboard reports binary alert accuracy, precision, recall, F1 and coverage for masks and hair coverings separately. Unclear annotations are excluded. Unclear predictions are treated as no alert and reduce coverage.
+
 Open the sample clip, mark a moment on the filmstrip, then open the event in the [review queue](https://morty00933.github.io/ppe-review/#safety). Click, tap or use the arrow keys to inspect a region. The operator chooses the crop. The model evaluates the full frame. Record a decision and check the shift log or export it to CSV. Camera previews are opt-in and stop when you leave the grid. The profile lets you switch between section-specific, light and dark themes.
 
 Run `docker compose up --build -d --wait` and open [the local archive](http://127.0.0.1:8790/#archive). Stop with `docker compose down`. For automatic analysis, install Ollama on the Docker Desktop host and download the model listed in [the setup guide](README.md). Local inference samples frames and groups adjacent alerts. It does not identify individuals. A clear sample does not prove compliance throughout a recording.

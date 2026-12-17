@@ -50,6 +50,7 @@ def evaluate(rows):
                 tn += 1
         result[key] = dict(
             tp=tp, fp=fp, fn=fn, tn=tn, skipped=skipped, uncertain=unclear,
+            accuracy=ratio(tp + tn, tp + tn + fp + fn),
             precision=ratio(tp, tp + fp), recall=ratio(tp, tp + fn),
             f1=ratio(2 * tp, 2 * tp + fp + fn),
             coverage=ratio(len(rows) - skipped - unclear, len(rows) - skipped),

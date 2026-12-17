@@ -183,6 +183,7 @@ const { chromium } = require("playwright");
         "safety",
         "events",
         "report",
+          "compare",
         "system",
         "profile",
       ]) {

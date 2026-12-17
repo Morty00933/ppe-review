@@ -18,7 +18,7 @@ class EvaluationTest(unittest.TestCase):
         ])
         self.assertEqual(report["mask"], dict(
             tp=1, fp=1, fn=1, tn=1, skipped=1, uncertain=1,
-            precision=0.5, recall=0.5, f1=0.5, coverage=0.75,
+            precision=0.5, recall=0.5, f1=0.5, coverage=0.75, accuracy=0.5,
         ))
         self.assertIsNone(report["hairnet"]["f1"])
         self.assertIsNone(evaluate([frame("a", "unclear", "covered")])["mask"]["coverage"])

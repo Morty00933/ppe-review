@@ -8,6 +8,7 @@ const pages = {
   safety: ["eye", "Проверка событий"],
   events: ["list", "Журнал смены"],
   report: ["bars", "Сводка"],
+  compare: ["flask", "Модели"],
   system: ["sliders", "Система"],
   profile: ["user", "Мой профиль"],
 };
@@ -179,7 +180,7 @@ function render() {
     '</div><nav class="rail" aria-label="Разделы"><div class="cap">Наблюдение</div>' +
     mediaPages.map(nav).join("") +
     '<div class="cap">Контроль смены</div>' +
-    ["safety", "events", "report"].map(nav).join("") +
+    ["safety", "events", "report", "compare"].map(nav).join("") +
     '<div class="cap">Настройки</div>' + nav("system") +
     '</nav><a href="#profile" class="account r' +
     (page === "profile" ? ' on" aria-current="page' : "") +
@@ -205,6 +206,7 @@ function render() {
     safety: reviewView,
     events: journal,
     report: reportView,
+    compare: frameReview.show,
     profile: profileView,
     system: systemView,
   })[page]();

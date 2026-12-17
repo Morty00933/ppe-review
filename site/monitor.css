@@ -1,3 +1,10 @@
+#compare-file { max-width:100%; display:block }
+body[data-view=compare] #view label { max-width:100%; display:grid; gap:5px }
+#compare-status { color:var(--accent); margin:14px 0 }
+#quality-summary td, #quality-summary th { padding:12px; min-width:70px }
+#quality-summary tr:nth-child(odd) { background:var(--panel) }
+#cases select { max-width:100% }
+#frame-rows td:first-child { overflow-wrap:anywhere; min-width:120px }
 .workspace { display:grid; grid-template-columns:minmax(0,1fr) clamp(285px,24vw,390px); gap:var(--gap); align-items:start }
 .workspace > *, .reviewGrid > *, #review > * { min-width:0 }
 .stage { background:#060708; color:#f9fafc; border-radius:8px; overflow:hidden }

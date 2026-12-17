@@ -12,6 +12,7 @@ for name in [
     "monitor.css",
     "tools.js",
     "analysis.js",
+    "compare.js",
     "app.js",
 ]:
     shutil.copy(Path("site") / name, dest)
