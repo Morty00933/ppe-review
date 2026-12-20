@@ -8,6 +8,8 @@ In the comparison tab, expand the separate seven-frame example to inspect four e
 
 ![Operator review of a sample frame](preview.png)
 
+On five frames from the [sample clip](site/sample.mp4), local Qwen3-VL 4B detected an empty first frame and a lowered mask at seconds 1 through 4. The four alerts formed one episode. Five API calls took 6 minutes 38 seconds in total on a CPU-only container limited to eight CPUs, using Ollama 0.40.25 and one frame per second. This checks the pipeline on one clip. Measuring accuracy requires independent annotated footage from different cameras.
+
 [Compare two prediction sets](https://morty00933.github.io/ppe-review/#compare) on the same annotated frames. Download the eight-frame synthetic fixture to see the JSON format. Import up to 5,000 rows (2 MiB) locally and filter false alarms and missed violations. The dashboard reports binary alert accuracy, precision, recall, F1 and coverage for masks and hair coverings separately. Unclear annotations are excluded. Unclear predictions are treated as no alert and reduce coverage.
 
 Open the sample clip, mark a moment on the filmstrip, then open the event in the [review queue](https://morty00933.github.io/ppe-review/#safety). Click, tap or use the arrow keys to inspect a region. The operator chooses the crop. The model evaluates the full frame. Record a decision and check the shift log or export it to CSV. Camera previews are opt-in and stop when you leave the grid. The profile lets you switch between section-specific, light and dark themes.
