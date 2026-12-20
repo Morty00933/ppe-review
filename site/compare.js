@@ -67,6 +67,7 @@ const frameReview = (() => {
 
   function show() {
     const demo = sample();
+    const example = episodeExample();
     const view = $("#view");
     view.innerHTML = '<div class="block"><div class="r flex">' +
       '<label>Загрузить JSON <input type="file" id="compare-file" accept=".json,application/json"></label>' +
@@ -76,7 +77,15 @@ const frameReview = (() => {
       '<section class="block" id="cases"><div class="j flex"><h2>Разбор кадров</h2>' +
       '<div class="r flex"><select aria-label="Что проверяем" id="equipment"><option value="">Все СИЗ</option><option value="mask">Маска</option><option value="hairnet">Шапочка</option></select>' +
       '<select aria-label="Ответ модели" id="answer"><option value="fp">Ложные тревоги</option><option value="fn">Пропуски</option><option value="unclear">Неясные ответы</option><option value="all">Все решения</option></select></div></div>' +
-      '<div id="frame-rows"></div><div class="r flex"><button class="b" id="prior-frames">Назад</button><span id="frame-range"></span><button class="b" id="next-frames">Далее</button></div></section>';
+      '<div id="frame-rows"></div><div class="r flex"><button class="b" id="prior-frames">Назад</button><span id="frame-range"></span><button class="b" id="next-frames">Далее</button></div></section>' +
+      '<details class="block" id="episodes"><summary>Как ' + example.frames.length + ' кадров превратились в ' +
+      example.items.length + ' эпизода</summary>' +
+      note("Отдельный синтетический пример с шагом в три секунды. Он не использует видео или загруженную разметку и не попадает в журнал.") +
+      table(["Время","Маска","Шапочка"],example.frames.map(([mask,net],i)=>[stamp(i*example.step),statuses[mask],statuses[net]])) +
+      '<h2>Что получает оператор</h2>' +
+      table(["СИЗ","Первый кадр","Последний кадр"],example.items.map(e=>[e.kind,stamp(e.at),stamp(e.end)])) +
+      note("Сигналы по одному виду СИЗ на соседних кадрах объединяются. Неясная маска на 9-й секунде и пустой кадр на 15-й прерывают последовательность. Время последнего кадра не означает, что нарушение закончилось в эту секунду.") +
+      '</details>';
     const el = id => view.querySelector("#" + id);
     const file = el("compare-file");
     const percent = n => n == null ? "—" : (n*100).toLocaleString("ru-RU",{maximumFractionDigits:1})+"%";

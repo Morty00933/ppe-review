@@ -21,4 +21,14 @@ assert.deepEqual(run.items.map(e => [e.kind, e.at, e.end]), [
 ]);
 assert.equal(run.empty, 1);
 assert.equal(run.unclear, 1);
+const {execFileSync} = require("node:child_process");
+const demo = sandbox.episodeExample();
+const expected = JSON.parse(execFileSync("python",["-B","-c",
+  "from evaluate import episodes; import json,sys; print(json.dumps(episodes(json.load(sys.stdin),3)))"],
+  {input:JSON.stringify(demo.frames)}));
+assert.deepEqual(Array.from(demo.items,e=>[e.kind,e.at,e.end]),expected);
+assert.deepEqual(expected,run.items.map(e=>[e.kind,e.at,e.end]));
+assert.throws(()=>frame(21,"missing","no_person"));
+assert.throws(()=>frame(21,"bad","covered"));
+assert.equal(run.items.length,4);
 console.log("7 frames, 4 episodes. Gaps and equipment types stay separate.");

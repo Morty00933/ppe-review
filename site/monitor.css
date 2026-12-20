@@ -143,7 +143,7 @@ body[data-view=compare] #view label { max-width:100%; display:grid; gap:5px }
   .inspector #detailCrop { grid-row:2/4; margin-block:auto }
   .inspector:has(canvas) .zoom { grid-column:1/-1; grid-row:4 }
   .inspector .comment textarea { min-height:86px }
-  .decisions .b { width:100%; min-height:42px }
+  .decisions .b { width:100%; min-height:44px }
   .inspector .decisions { flex-direction:column; padding:10px 0 }
   .stagebar [data-do=mark] { flex:auto }
   .stagebar .b { padding-inline:4px }
@@ -157,3 +157,5 @@ body[data-view=compare] #view label { max-width:100%; display:grid; gap:5px }
   .playIcon { width:48px; height:48px }
   .status { font-size:12px }
 }
+#episodes summary { cursor:pointer; padding:12px 0; font-weight:600 }
+#episodes .scroll { margin-block:12px 20px }

@@ -117,6 +117,10 @@ function mediaEvent(video, name, signal, action) {
 }
 
 function collect(run, row, at) {
+  if (!["covered","missing","lowered","unclear","no_person"].includes(row.mask) ||
+      !["covered","missing","unclear","no_person"].includes(row.hairnet) ||
+      (row.mask === "no_person") !== (row.hairnet === "no_person"))
+    throw Error("Получен некорректный ответ модели. Проверьте маску и шапочку.");
   if (row.mask === "no_person") run.empty++;
   if (row.mask === "unclear" || row.hairnet === "unclear") run.unclear++;
   for (const [key, kind] of [
@@ -130,7 +134,7 @@ function collect(run, row, at) {
       continue;
     }
     const event = {
-      id: crypto.randomUUID(),
+      id: run.synthetic ? key + "-" + at : crypto.randomUUID(),
       source: run.name,
       file: run.id,
       kind,
@@ -147,6 +151,19 @@ function collect(run, row, at) {
     run.previous[key] = event;
     run.items.push(event);
   }
+}
+
+// Exercise the same grouping as a video scan, without adding synthetic decisions to a shift.
+function episodeExample() {
+  const run = {items:[],previous:{},empty:0,unclear:0,step:3,synthetic:true};
+  const frames = [
+    ["missing","covered"], ["lowered","missing"], ["covered","missing"],
+    ["unclear","covered"], ["missing","covered"], ["no_person","no_person"],
+    ["missing","covered"],
+  ];
+  frames.forEach(([mask,hairnet],i) =>
+    collect(run,{mask,hairnet,model:"Учебный пример"},i*run.step));
+  return {...run,frames};
 }
 
 async function checkPpe() {

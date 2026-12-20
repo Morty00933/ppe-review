@@ -36,7 +36,7 @@ const { chromium } = require("playwright");
     await p.waitForSelector(".camera");
     assert.equal(await p.locator(".camera video").count(), 0);
     await click("preview:0");
-    await p.waitForFunction(() => document.querySelector("#camera0")?.videoWidth);
+    await p.waitForFunction(() => document.querySelector("#camera0")?.videoWidth, null, {timeout: 10000});
     await p.evaluate(() => { window.track = document.querySelector("#camera0").srcObject.getVideoTracks()[0]; });
     await nav("safety");
     assert.equal(await p.evaluate(() => window.track.readyState), "ended");
@@ -72,6 +72,16 @@ const { chromium } = require("playwright");
     await click("resolve:1");
     await nav("events");
     assert.match(await p.textContent("#view"), /Проверка отметки/);
+    await nav("compare");
+    await p.click("#episodes summary");
+    assert.equal(await p.locator("#episodes table").first().locator("tbody tr").count(),7);
+    assert.equal(await p.locator("#episodes table").last().locator("tbody tr").count(),4);
+    await p.setInputFiles("#compare-file", {name:"bad.json",mimeType:"application/json",buffer:Buffer.from("{")});
+    await p.waitForFunction(()=>document.querySelector("#compare-status").textContent.includes("формат"));
+    assert.ok(await p.isHidden("#cases"));
+    assert.equal(await p.locator("#quality-summary tr").count(),0);
+    await p.click("#reset-example");
+    await p.waitForSelector("#cases");
     await nav("profile");
     await p.reload();
     assert.equal(await p.inputValue("#appearance"), "light");
@@ -188,6 +198,17 @@ const { chromium } = require("playwright");
         "profile",
       ]) {
         await nav(k);
+        if (k === "safety" && width === 390) {
+          for (const id of [0,1,2]) {
+            const action = p.locator('[data-do="resolve:'+id+'"]');
+            assert.ok(await action.isVisible());
+            assert.ok((await action.boundingBox()).height >= 44);
+          }
+          await p.fill("#query","no-matches-2026");
+          await p.waitForSelector("#review a[href='#archive']");
+          assert.equal(await p.locator('[data-do=next]').count(),0);
+          await click("clear");
+        }
         if (
           await p.evaluate(
             () => document.documentElement.scrollWidth > innerWidth,

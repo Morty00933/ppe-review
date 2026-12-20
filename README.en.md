@@ -4,6 +4,8 @@
 
 Review mask and hair covering alerts, seek to a video timestamp and record a manual decision. The hosted demo supports manual review only. The video remains in the browser. Use a sample clip for public demos.
 
+In the comparison tab, expand the separate seven-frame example to inspect four episodes across two equipment types. Unclear observations and an empty frame split consecutive detections. This synthetic sequence stays out of the shift log. Run `node tests/episodes.cjs` to check episode boundaries in Python and JavaScript. The browser test with `PPE_TEST_MOCK=1` uses simulated model responses, including an unavailable service and cancellation. Real recognition requires a local model and a separately annotated video.
+
 ![Operator review of a sample frame](preview.png)
 
 [Compare two prediction sets](https://morty00933.github.io/ppe-review/#compare) on the same annotated frames. Download the eight-frame synthetic fixture to see the JSON format. Import up to 5,000 rows (2 MiB) locally and filter false alarms and missed violations. The dashboard reports binary alert accuracy, precision, recall, F1 and coverage for masks and hair coverings separately. Unclear annotations are excluded. Unclear predictions are treated as no alert and reduce coverage.

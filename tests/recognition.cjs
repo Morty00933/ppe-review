@@ -33,6 +33,14 @@ const { chromium } = require("playwright");
     const click = (k) => p.click('[data-do="' + k + '"]');
     const read = () =>
       p.evaluate(() => JSON.parse(localStorage.getItem("ppe-review.v1")));
+    if (process.env.PPE_TEST_MOCK === "1") {
+      await p.route("**/api/status",route=>route.fulfill({status:503,json:{error:"Модель недоступна"}}),{times:1});
+      await click("startPpe");
+      await p.waitForSelector("#analysis [role=alert]");
+      assert.match(await p.textContent("#analysis"), /Модель недоступна/);
+      assert.equal((await read())?.marks?.length || 0,0);
+      assert.ok(!Object.keys((await read())?.scans || {}).length);
+    }
     await p.selectOption("#stride", "1");
     await click("startPpe");
     await p.waitForSelector("#analysis [role=alert], #stride", {

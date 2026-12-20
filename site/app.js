@@ -353,7 +353,7 @@ function queue(list) {
           "open:" + e.id,
           (e.demo ? '<img class="thumb" src="./camera.png" alt="">' : '<span class="thumb">' + i(e.file ? "play" : "cam") + '</span>') +
           '<span class="r"><b>' +
-            (e.model ? "ИИ · " : "") +
+            (e.demo ? "Пример · " : e.model ? "ИИ · " : "") +
             esc(e.kind) +
             "</b><small>" +
             esc(e.time) + (e.end > e.at ? " – " + stamp(e.end) : "") +
@@ -813,7 +813,9 @@ function reviewView() {
     queue(rows) +
     '</div></div><section id="review"></section></div>';
   if (!e) {
-    $("#review").innerHTML = note("Событий нет. Проверьте фильтры или откройте другую запись.");
+    $("#actions").replaceChildren();
+    $("#review").innerHTML = note("Событий нет. Проверьте фильтры или откройте другую запись.") +
+      '<a class="b" href="#archive">Открыть архив</a>';
     return;
   }
   const available = e.demo || (e.file && files.has(e.file));
